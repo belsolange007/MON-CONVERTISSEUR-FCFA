@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Convertisseur FCFA</title>
+  <style>
+    body {
+      background-color: pink;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+     h1 {
+      text-align: center;
+      font-size: 36px;
+      color: #cc009c;
+      margin-bottom: 30px;
+    }
+
+
+    input, select, button {
+      width: 250px;
+      height: 45px;
+      font-size: 18px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background-color: #ff4da6;
+      color: white;
+      cursor: pointer;
+    }
+button:hover {
+      background-color: #e60073;
+    }
+
+    #resultat {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+    }
+</style>
+</head>
+<h1>MON CONVERTISSEUR FCFA</h1>
+<p> Soyez les bienvenus!
+  Convertissez facilement vos montants du Franc CFA vers plusieurs devises internationales.
+</p>
+
+<input type="number" id="montant" placeholder="Montant en FCFA">
+
+<select id="devise">
+  <option value="€">Euro</option>
+  <option value="$">Dollar</option>
+  <option value="£">Livre</option>
+  <option value="¥">Yen</option>
+  <option value="¥">Yuan</option>
+  <option value="₦">Naira</option>
+  <option value="R">Rand</option>
+</select>
+
+<button onclick="convertir()">Convertir</button>
+
+<p id="resultat"></p>
+<footer>
+  <div>A votre service pour convertir. Merci! 💱</div>
+  <div class="nom">BEL SOLANGE N'DA</div>
+</footer>
+
+<script>
+function convertir() {
+  let montant = document.getElementById("montant").value;
+  let devise = document.getElementById("devise").value;
+
+  let taux = {
+    '€':655.957,
+     $:600,
+    '£': 770,
+    '¥': 4.5,
+    '¥': 83,
+    '₦': 0.75,
+     R: 32
+  };
+
+  let resultat = montant / taux[devise];
+
+  document.getElementById("resultat").innerText =
+    "Résultat : " + resultat.toFixed(2) + " " + devise;
+}
+</script>
+
+</body>
+</html>
